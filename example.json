@@ -1,0 +1,48 @@
+{
+    // un campo que me diga a que hora se grabo por primera vez el chip, 
+    // esto es, a la hora que se hace la cita y el algoritmo asigna a un usuario
+
+    "planned_at": "2026-02-10T10:34:10Z", //created_at
+
+    // un campo que me diga a que hora se planea iniciar, esto viene del algoritmo de JFLA
+    "preprogramming_planned_start_at": "2026-02-12T09:30:00Z",  //planned_at
+
+    // un campo que me diga a que hora se planea terminar, esto viene del algoritmo de JFLA
+    "preprogramming_planned_end_at": "2026-02-20T10:30:00Z", //due_date
+
+    // un campo que me diga a que hora se vinculo la orden al chip 
+    "order_linked_at": "2026-02-12T09:17:05Z",
+
+    // un campo que me diga a que hora se planea el inicio real tomando en cuenta la hora de vinculacion de la orden
+    "planned_start_at": "2026-02-12T09:17:05Z",  //start_at
+
+    // un campo que me diga a que hora se planea el fin real tomando en cuenta la hora de vinculacion de la orden
+    "planned_end_at": "2026-02-21T10:17:05Z",  //end_at
+
+    // un campo que me diga a que hora se inicio realmente el proceso
+    "real_start_at": "2026-02-11T09:45:00Z",
+
+    // un campo que me diga a que hora se termino realmente el proceso
+    "real_end_at": "2026-02-21T10:49:20Z",
+
+    // eventos de detencion 
+    "stop_events": [ 
+        {
+            "order": 1,
+            // un campo que me diga el motivo de la detencion
+            "reason": "Espera de refacciones",
+            // un campo que me diga a que hora se detuvo el proceso
+            "started_at": "2026-02-15T14:00:00Z",
+            // un campo que me diga a que hora se reanudo el proceso
+            "ended_at": "2026-02-17T09:00:00Z"
+            
+        }
+    ],
+
+    // un campo que me diga el status de la tarea,
+    "status": "stopped",
+
+    // un campo que me diga la fecha y hora de la ultima actualizacion en general de la tarea (cualquiera de sus atributos)
+    "updated_at": "2026-02-21T10:49:20Z", 
+    "updated_by": "JFLA" // un campo que me diga quien hizo la ultima actualizacion en general de la tarea (cualquiera de sus atributos)
+}

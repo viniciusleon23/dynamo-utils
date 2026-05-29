@@ -1,0 +1,26 @@
+services:
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    container_name: dynamodb-local
+    ports:
+      - "1001:1001"
+    command: "-jar DynamoDBLocal.jar -port 1001 -sharedDb -inMemory"
+    networks:
+      - dynamo-network
+
+  # Opcional: DynamoDB Admin UI para gestión visual
+  dynamodb-admin:
+    image: aaronshaf/dynamodb-admin:latest
+    container_name: dynamodb-admin
+    ports:
+      - "1002:1002"
+    environment:
+      - DYNAMO_ENDPOINT=http://dynamodb:1001
+    depends_on:
+      - dynamodb
+    networks:
+      - dynamo-network
+
+networks:
+  dynamo-network:
+    driver: bridge

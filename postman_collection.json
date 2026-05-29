@@ -1,0 +1,121 @@
+{
+    "info": {
+        "_postman_id": "5e763fc3-5439-4f0e-8e6f-cfba8c3f75c3",
+        "name": "Servicio API",
+        "description": "API for consulting information of the service workshop. Includes authentication, available endpoints, parameters, and response examples.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "_exporter_id": "1234567"
+    },
+    "item": [
+        {
+            "name": "Authentication",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "urlencoded",
+                    "urlencoded": [
+                        {
+                            "key": "client_id",
+                            "value": "superadmin_api"
+                        },
+                        {
+                            "key": "client_secret",
+                            "value": "supersecret"
+                        },
+                        {
+                            "key": "scope",
+                            "value": "bpro_api"
+                        },
+                        {
+                            "key": "grant_type",
+                            "value": "client_credentials"
+                        }
+                    ]
+                },
+                "url": {
+                    "raw": "http://187.251.222.76:2002/connect/token",
+                    "protocol": "http",
+                    "host": [
+                        "187.251.222.76"
+                    ],
+                    "port": "2002",
+                    "path": [
+                        "connect",
+                        "token"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Rampas Servicio",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    },
+                    {
+                        "key": "ClaveDistribuidor",
+                        "value": "34ea5c7424ff4681"
+                    }
+                ],
+                "url": {
+                    "raw": "http://187.251.222.76:2002/api/v1/Servicio/GetRampasServicio",
+                    "protocol": "http",
+                    "host": [
+                        "187.251.222.76"
+                    ],
+                    "port": "2002",
+                    "path": [
+                        "api",
+                        "v1",
+                        "Servicio",
+                        "GetRampasServicio"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Slots",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    },
+                    {
+                        "key": "ClaveDistribuidor",
+                        "value": "34ea5c7424ff4681"
+                    }
+                ],
+                "url": {
+                    "raw": "http://187.251.222.76:2002/api/v1/Servicio/GetSlots?FechaInicio=06-10-2025&FechaFin=31-10-2025",
+                    "protocol": "http",
+                    "host": [
+                        "187.251.222.76"
+                    ],
+                    "port": "2002",
+                    "path": [
+                        "api",
+                        "v1",
+                        "Servicio",
+                        "GetSlots"
+                    ],
+                    "query": [
+                        {
+                            "key": "FechaInicio",
+                            "value": "06-10-2025"
+                        },
+                        {
+                            "key": "FechaFin",
+                            "value": "31-10-2025"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}
